@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لحظة امتنان - مدرسة تنال الأهلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(145deg, #fdf9f5 0%, #f9ece8 50%, #f6e7e4 100%);
+      --card-bg: #ffffff;
+      --badge-bg: #f6eedf;
+      --badge-text: #8c6a32;
+      --title-gold: #b0833c;
+      --btn-gradient: linear-gradient(90deg, #d69c47 0%, #df6874 100%);
+      --text-main: #4a3b32;
+      --text-sub: #85746a;
+      --border-soft: rgba(176, 131, 60, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .customize-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--title-gold);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.45;
+      transition: all 0.3s ease;
+      z-index: 40;
+    }
+
+    .customize-btn:hover {
+      opacity: 1;
+      transform: rotate(45deg);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      max-width: 440px;
+      width: 100%;
+      padding: 42px 26px 36px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(155, 110, 95, 0.12);
+      position: relative;
+      z-index: 10;
+    }
+
+    .school-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .main-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--title-gold);
+      margin-bottom: 16px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 22px;
+      color: var(--title-gold);
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 55px;
+      background: linear-gradient(90deg, transparent, rgba(176, 131, 60, 0.4), transparent);
+    }
+
+    .intro-quote {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 32px;
+      padding: 0 6px;
+    }
+
+    .cta-btn {
+      background: var(--btn-gradient);
+      color: #ffffff;
+      border: none;
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(218, 115, 108, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(218, 115, 108, 0.42);
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeUp 0.65s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chosen-badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--title-gold);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .teacher-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--title-gold);
+      margin-bottom: 6px;
+    }
+
+    .teacher-role {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .message-box {
+      background: #faf6f3;
+      border: 1px solid rgba(176, 131, 60, 0.18);
+      border-radius: 20px;
+      padding: 22px 18px;
+      font-size: 15.5px;
+      line-height: 1.95;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    .sign-off {
+      font-size: 15px;
+      font-weight: 700;
+      color: #d66874;
+      margin-bottom: 4px;
+    }
+
+    .sender-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .replay-btn {
+      background: transparent;
+      border: 1px solid rgba(74, 59, 50, 0.25);
+      color: var(--text-main);
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .replay-btn:hover {
+      background: var(--badge-bg);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 42, 35, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px 20px;
+      text-align: right;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-top h3 {
+      font-size: 18px;
+      color: var(--title-gold);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #e6d8cf;
+      border-radius: 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #fdfbfa;
+    }
+
+    .field textarea {
+      min-height: 115px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #2e7d32;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .error-msg {
+      color: #c62828;
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 18px;
+      animation: floatUp 2.5s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.6); opacity: 1; }
+      100% { transform: translateY(-170px) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="customize-btn" id="openModalBtn" title="تحديث الإهداء">⚙️</button>
+
+  <main class="card">
+    <section id="introView">
+      <div class="school-badge">مدرسة تنال الأهلية</div>
+      <h1 class="main-title">لحظة امتنان</h1>
+      <div class="divider">✦</div>
+      <p class="intro-quote">«لأن العطاء يستحق الامتنان، ولأن الأثر الجميل يستحق التقدير»</p>
+      <button class="cta-btn" id="revealBtn">اكتشفي لحظة الامتنان ✨</button>
+    </section>
+
+    <section id="gratitudeView" class="hidden">
+      <div class="chosen-badge">✨ تم اختياركِ للحظة امتنان ✨</div>
+      <h2 class="teacher-name" id="teacherName">الإدارية نادية</h2>
+      <p class="teacher-role" id="teacherRole">إدارية متميزة في مدرسة تنال الأهلية</p>
+      <div class="message-box" id="gratitudeMessage">إلى الإدارية نادية،
+
+شكرًا لكِ على جهودكِ وعطائكِ، وعلى حرصكِ الدائم في متابعة شؤون الطلاب، والاهتمام بحضورهم وغيابهم، والإشراف على الباص ومتابعة أبنائنا خلال رحلتهم اليومية.
+
+نُقدّر لكِ اهتمامكِ بالطلاب ومعرفتكِ باحتياجاتهم، وحرصكِ على سلامتهم وراحتهم، وكل ما تقدمينه من جهود قد لا تُرى، لكنها تُحدث فرقًا كبيرًا.
+
+شكرًا لأنكِ تؤدين عملكِ باهتمام، وتتركين أثرًا طيبًا في نفوس من حولكِ</div>
+      <div class="sign-off">بكل حب وامتنان ♡</div>
+      <div class="sender-name" id="senderName">إهداء من: أ. مرام الفايز</div>
+      <button class="replay-btn" id="replayBtn">إعادة عرض اللحظة ↻</button>
+    </section>
+  </main>
+
+  <div class="modal-overlay hidden" id="customModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>تحديث الإهداء على نفس الرابط</h3>
+        <button class="close-btn" id="closeModalBtn">×</button>
+      </div>
+
+      <div id="pinStep">
+        <div class="field">
+          <label>أدخلي الرمز السري للتعديل (1234)</label>
+          <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" />
+        </div>
+        <button class="cta-btn" id="verifyPinBtn">دخول للتعديل 🔓</button>
+        <div class="status-msg error-msg hidden" id="pinError">الرمز السري غير صحيح</div>
+      </div>
+
+      <div id="editStep" class="hidden">
+        <div class="field">
+          <label>اسم المعلمة / الإدارية</label>
+          <input type="text" id="inputTeacher" />
+        </div>
+
+        <div class="field">
+          <label>الصفة أو المسمى</label>
+          <input type="text" id="inputRole" />
+        </div>
+
+        <div class="field">
+          <label>نص الإهداء</label>
+          <textarea id="inputMessage"></textarea>
+        </div>
+
+        <div class="field">
+          <label>إهداء من</label>
+          <input type="text" id="inputSender" />
+        </div>
+
+        <button class="cta-btn" id="saveGlobalBtn">حفظ وتحديث نفس الرابط للجميع ✨</button>
+        <div class="status-msg hidden" id="statusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "1234";
+    const CLOUD_API = "https://kvdb.io/A9xT7kLpQ2mN8vR4wZ6yB1/tanal_gratitude_card";
+
+    const introView = document.getElementById('introView');
+    const gratitudeView = document.getElementById('gratitudeView');
+    const revealBtn = document.getElementById('revealBtn');
+    const replayBtn = document.getElementById('replayBtn');
+
+    const teacherName = document.getElementById('teacherName');
+    const teacherRole = document.getElementById('teacherRole');
+    const gratitudeMessage = document.getElementById('gratitudeMessage');
+    const senderName = document.getElementById('senderName');
+
+    const openModalBtn = document.getElementById('openModalBtn');
+    const customModal = document.getElementById('customModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    const pinStep = document.getElementById('pinStep');
+    const editStep = document.getElementById('editStep');
+    const pinInput = document.getElementById('pinInput');
+    const verifyPinBtn = document.getElementById('verifyPinBtn');
+    const pinError = document.getElementById('pinError');
+
+    const inputTeacher = document.getElementById('inputTeacher');
+    const inputRole = document.getElementById('inputRole');
+    const inputMessage = document.getElementById('inputMessage');
+    const inputSender = document.getElementById('inputSender');
+    const saveGlobalBtn = document.getElementById('saveGlobalBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    async function loadCloudData() {
+      try {
+        const res = await fetch(CLOUD_API + "?t=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data.teacher) teacherName.textContent = data.teacher;
+          if (data.role) teacherRole.textContent = data.role;
+          if (data.message) gratitudeMessage.textContent = data.message;
+          if (data.sender) senderName.textContent = 'إهداء من: ' + data.sender;
+        }
+      } catch (e) {}
+    }
+
+    function burstSparkles() {
+      const icons = ['✨', '✦', '♡', '🌸'];
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'sparkle';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = (15 + Math.random() * 70) + 'vw';
+          el.style.top = (45 + Math.random() * 40) + 'vh';
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2500);
+        }, i * 85);
+      }
+    }
+
+    revealBtn.addEventListener('click', () => {
+      introView.classList.add('hidden');
+      gratitudeView.classList.remove('hidden');
+      gratitudeView.classList.add('fade-in');
+      burstSparkles();
+    });
+
+    replayBtn.addEventListener('click', () => {
+      gratitudeView.classList.add('hidden');
+      gratitudeView.classList.remove('fade-in');
+      introView.classList.remove('hidden');
+      introView.classList.add('fade-in');
+    });
+
+    openModalBtn.addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinStep.classList.remove('hidden');
+      editStep.classList.add('hidden');
+      customModal.classList.remove('hidden');
+    });
+
+    verifyPinBtn.addEventListener('click', () => {
+      if (pinInput.value.trim() === ADMIN_PIN) {
+        pinStep.classList.add('hidden');
+        editStep.classList.remove('hidden');
+        inputTeacher.value = teacherName.textContent;
+        inputRole.value = teacherRole.textContent;
+        inputMessage.value = gratitudeMessage.textContent;
+        inputSender.value = senderName.textContent.replace('إهداء من: ', '');
+        statusMsg.classList.add('hidden');
+      } else {
+        pinError.classList.remove('hidden');
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      customModal.classList.add('hidden');
+    });
+
+    saveGlobalBtn.addEventListener('click', async () => {
+      const payload = {
+        teacher: inputTeacher.value.trim() || 'الأستاذة الفاضلة',
+        role: inputRole.value.trim() || 'معلمة متميزة في مدرسة تنال الأهلية',
+        message: inputMessage.value.trim(),
+        sender: inputSender.value.trim() || 'أ. مرام الفايز'
+      };
+
+      saveGlobalBtn.disabled = true;
+      saveGlobalBtn.textContent = 'جاري الحفظ للجميع...';
+      statusMsg.classList.add('hidden');
+
+      try {
+        const res = await fetch(CLOUD_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          teacherName.textContent = payload.teacher;
+          teacherRole.textContent = payload.role;
+          if (payload.message) gratitudeMessage.textContent = payload.message;
+          senderName.textContent = 'إهداء من: ' + payload.sender;
+
+          statusMsg.classList.remove('error-msg');
+          statusMsg.textContent = '✅ تم التحديث! أي شخص يفتح نفس الرابط الآن سيرى هذه البطاقة.';
+          statusMsg.classList.remove('hidden');
+        } else {
+          throw new Error();
+        }
+      } catch {
+        statusMsg.classList.add('error-msg');
+        statusMsg.textContent = '⚠️ تعذر الحفظ، تأكدي من اتصال الإنترنت وحاولي مرة أخرى.';
+        statusMsg.classList.remove('hidden');
+      } finally {
+        saveGlobalBtn.disabled = false;
+        saveGlobalBtn.textContent = 'حفظ وتحديث نفس الرابط للجميع ✨';
+      }
+    });
+
+    loadCloudData();
+  </script>
+</body>
+</html>
